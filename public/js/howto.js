@@ -32,10 +32,10 @@ function script() {
 
 function miniBoard(stage, roster) {
   const board = el('div', 'board', stage);
-  Object.assign(board.style, { width: 'min(300px, 100%)', gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px' });
+  Object.assign(board.style, { width: 'min(390px, 100%)', gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px' });
   const cards = roster.map(c => {
     const b = el('div', 'card', board, `<span class="face">${face(c)}</span><span class="nm">${c.name}</span>`);
-    b.querySelector('.nm').style.fontSize = '0.55rem';
+    b.querySelector('.nm').style.fontSize = '0.62rem';
     return b;
   });
   return {
@@ -92,11 +92,9 @@ export const pages = [
         const upTo = answered ? n + 1 : Math.max(0, n);
         const up = upTo ? new Set(qs[upTo - 1].left) : all;
         b.set(k === d.length - 1 ? new Set(qs.at(-1).left) : up);
-        if (k === 0 || k === d.length - 1) { q.set(k ? qs.at(-1).q : null, k ? qs.at(-1).ans : null); ptr.hide(); return; }
+        if (k === 0 || k === d.length - 1) { q.set(k ? qs.at(-1).q : null, k ? qs.at(-1).ans : null); return; }
         q.set(qs[n].q, answered ? qs[n].ans : null);
-        if (!answered) ptr.to(q.chip, { press: true });
-        else ptr.hide();
-      });
+      }, { ptr, tap: k => (k > 0 && k < d.length - 1 && (k - 1) % 2 === 0 ? q.chip : null) });
     },
   },
   {
@@ -122,10 +120,7 @@ export const pages = [
         gb.classList.toggle('active', k === 2 || k === 3);
         msg.textContent = k === 0 ? `${left.size} left – one more question` : k === 1 ? 'Only one left!' : k >= 3 ? `Is it ${roster[secret].name}?${k === 4 ? ' Right – you win!' : ''}` : '';
         msg.style.color = k === 4 ? 'var(--ok)' : '';
-        if (k === 2) ptr.to(gb, { press: true });
-        else if (k === 3) ptr.to(b.cards[secret], { press: true });
-        else ptr.hide();
-      });
+      }, { ptr, tap: k => [null, null, gb, b.cards[secret], null][k] });
     },
   },
   {
@@ -136,13 +131,11 @@ export const pages = [
       const b = miniBoard(stage, roster);
       const ptr = pointer(stage);
       const order = [0, 3, 8, 10, 3];
-      return steps([0.8, 0.8, 0.8, 0.8, 0.8, 1.4], k => {
+      return steps([0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.2], k => {
         const up = new Set(roster.map((_, i) => i));
         order.slice(0, k).forEach(i => (up.has(i) ? up.delete(i) : up.add(i)));
         b.set(up);
-        if (k > 0) ptr.to(b.cards[order[k - 1]], { press: true });
-        if (k === 0 || k === 5) ptr.hide();
-      });
+      }, { ptr, tap: k => (k > 0 && k <= order.length ? b.cards[order[k - 1]] : null) });
     },
   },
   {
