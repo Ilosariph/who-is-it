@@ -1,3 +1,5 @@
+import { pages as howtoPages } from './howto.js';
+import { createTutorial } from './tutorial.js';
 import { aiMove, applyMove, candidates, LEVELS, newGame, outcome, QUESTION, QUESTIONS } from './who-is-it.js';
 import { describe, face } from './faces.js';
 import { CODE_LEN, cleanCode, createOnline } from './online.js';
@@ -470,3 +472,7 @@ function confetti() {
 const roomParam = online.roomFromUrl();
 if (roomParam) goOnline(() => online.join(roomParam, settings.name));
 else render();
+
+// ── How to play ──
+const tutorial = createTutorial({ pages: howtoPages, button: $('#helpBtn') });
+$('#howtoBtn').addEventListener('click', () => tutorial.open());

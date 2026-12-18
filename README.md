@@ -12,6 +12,7 @@ A small Node server (no npm dependencies) serves `public/` and runs online match
 - **vs Computer**: Easy (random questions, guesses early) / Normal / Hard (always the most even split, gambles only when you are one guess from winning), win/loss record per difficulty, auto-saved to `localStorage`.
 - **vs Player online**: create a room and share the 4-letter code or invite link, or use *Quick match* to pair with whoever is waiting. The server owns the game state. Reloading or a dropped connection rejoins the same seat.
 - Light/dark theme.
+- **Animated how-to-play guide**: the `?` button (or `?` key) walks through the rules on little animated boards.
 
 ## Run
 
@@ -42,6 +43,7 @@ npm test                       # logic, room and end-to-end WebSocket tests (nod
 | `public/js/online.js` | WebSocket client: connect, reconnect, seat tokens, invite links |
 | `public/js/faces.js` | SVG portraits drawn from a character's traits |
 | `public/js/main.js` | Menu, vs-computer and online game flow |
+| `public/js/tutorial.js`, `public/js/howto.js` | Animated how-to-play guide (shared modal + this game's scripted pages) |
 | `server/rooms.js` | Online room state and validation |
 | `server/server.js` | Static file server, WebSocket message handling, room cleanup |
 | `server/ws.js` | Minimal WebSocket implementation |
